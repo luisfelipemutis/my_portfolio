@@ -1,0 +1,252 @@
+{
+  "nav": {
+    "education": "Educación",
+    "skipToContent": "Saltar al contenido principal",
+    "primaryNavigation": "Navegación principal",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú",
+    "activateLightMode": "Activar modo claro",
+    "activateDarkMode": "Activar modo oscuro",
+    "changeLanguage": "Cambiar idioma"
+  },
+  "redesign": {
+    "navigation": {
+      "about": "Sobre mí",
+      "skills": "Stack",
+      "projects": "Proyectos",
+      "contact": "Contacto"
+    },
+    "greeting": "Hola, soy",
+    "role": "Desarrollador Full Stack",
+    "hire": "Hablemos",
+    "viewProjects": "Ver proyectos",
+    "download": "Descargar CV",
+    "experience": "Años de experiencia",
+    "technologyCount": "Tecnologías",
+    "location": "Ubicación",
+    "locationValue": "Cauca, COL",
+    "summaryAria": "Resumen",
+    "findMeOn": "Encuéntrame en",
+    "aboutTitle": "Sobre mí",
+    "moreAbout": "Conocer más",
+    "featured": "Proyectos destacados",
+    "viewCase": "Ver caso",
+    "backToTop": "Volver arriba"
+  },
+  "hero": {
+    "ariaLabel": "Hero — Presentación",
+    "sectionLabel": "DESARROLLADOR FULLSTACK",
+    "description": "Con más de 5 años de experiencia transformando requerimientos complejos en plataformas web y móviles rápidas, limpias y confiables.",
+    "localTime": "HORA LOCAL",
+    "available": "DISPONIBLE PARA TRABAJAR"
+  },
+  "about": {
+    "description1": "Soy Ingeniero de Sistemas con más de 5 años de experiencia diseñando, desarrollando y manteniendo plataformas empresariales que operan en entornos de alta disponibilidad. Mi especialidad es el desarrollo Backend y Full Stack con Java (Spring Boot) y Node.js, junto con aplicaciones móviles nativas en Android. He participado en todo el ciclo de vida de productos core y sistemas críticos para clientes de alto perfil, asegurando soluciones estables, seguras y eficientes.",
+    "description2": "Me enfoco en escribir código limpio y sostenible aplicando de forma rigurosa principios SOLID, patrones de diseño y estándares de Clean Code. Complemento mi arquitectura con optimización de bases de datos (MySQL y PostgreSQL), entrega continua y análisis de datos para convertir requerimientos complejos en herramientas que realmente aporten valor.",
+    "headlineMain": "Construyo software útil y escalable",
+    "headlineSub": "para resolver problemas reales.",
+    "flip": {
+      "toPhoto": "Ver foto real",
+      "toAscii": "Ver ASCII"
+    },
+    "photoAlt": "Foto de Luis Mutis",
+    "photoTag": "// FOTO",
+    "asciiAlt": "Retrato de Luis Mutis renderizado en caracteres ASCII que reaccionan al movimiento del mouse"
+  },
+  "projects": {
+    "sectionTitle": "Proyectos",
+    "ariaList": "Lista de proyectos",
+    "previousProjects": "Proyectos anteriores",
+    "nextProjects": "Proyectos siguientes",
+    "viewProject": "Ver proyecto {title}",
+    "closeDetails": "Cerrar detalles del proyecto",
+    "detail": {
+      "projectLabel": "PROYECTO",
+      "figOverview": "FIG. 01 — VISTA GENERAL",
+      "challengeLabel": "EL DESAFÍO",
+      "builtLabel": "LO QUE CONSTRUÍ",
+      "architecture": "ARQUITECTURA",
+      "resultsLabel": "RESULTADOS",
+      "galleryLabel": "GALERÍA",
+      "comingSoon": "// PRÓXIMAMENTE",
+      "nextProject": "SIGUIENTE PROYECTO",
+      "metaRole": "ROL",
+      "metaYear": "AÑO",
+      "metaClient": "CLIENTE",
+      "metaStack": "STACK",
+      "ariaArticle": "Caso de estudio: {title}",
+      "ariaChallenge": "El desafío",
+      "ariaBuilt": "Lo que construí",
+      "ariaResults": "Resultados",
+      "ariaGallery": "Galería",
+      "ariaNext": "Siguiente proyecto",
+      "ariaViewNext": "Ver proyecto {title}"
+    },
+    "buttons": {
+      "gitButton": "Ver en Github",
+      "webButton": "Ir al sitio web"
+    },
+    "items": {
+      "hotelAnalytics": {
+        "title": "Solución Analítica de Datos — Hotel",
+        "category": "ANALÍTICA DE DATOS — BUSINESS INTELLIGENCE",
+        "description": "Proyecto de analítica hotelera que transforma 70.882 registros de reservas y huéspedes en un Data Warehouse dimensional consultable desde herramientas BI. Incluye limpieza, anonimización, modelos Kimball, ETL con Python y orquestación con Apache Airflow.",
+        "lede": "Pipeline analítico completo para convertir reservas hoteleras en un modelo dimensional listo para inteligencia de negocios.",
+        "role": "Data Analyst & Data Engineer",
+        "client": "Proyecto final · Diplomado en Analítica de Datos",
+        "challengeBody": "El desafío fue integrar un dataset transaccional con 79 columnas, datos personales y múltiples variables operativas en una solución confiable para análisis. El objetivo fue implementar CRISP-DM y Kimball, automatizar la carga dimensional y producir dashboards útiles para decisiones comerciales.",
+        "built": [
+          {
+            "title": "Preparación y calidad de datos",
+            "description": "Exploración de datos con perfiles, distribuciones, correlaciones y detección de valores atípicos. Limpieza, anonimización de PII, estandarización de fechas y generación de archivos Parquet y Excel."
+          },
+          {
+            "title": "Modelo dimensional Kimball",
+            "description": "Diseño de una tabla de hechos Fact_Reservas y ocho dimensiones: fecha, segmento, canal, habitación, huésped, contexto del huésped, empresa y temporada."
+          },
+          {
+            "title": "ETL automatizado",
+            "description": "Scripts Python para extraer datos procesados, crear dimensiones y cargar hechos con integridad referencial. Apache Airflow ejecuta el esquema y las cargas en tareas paralelas."
+          },
+          {
+            "title": "Contenedores y visualización",
+            "description": "Entorno reproducible con Docker Compose, MySQL y PostgreSQL, más un dashboard de Power BI con análisis general, público objetivo, segmentos, canales y patrones temporales."
+          }
+        ]
+      },
+      "movieExplorer": {
+        "title": "Explorador de Películas — TMDB",
+        "category": "APP ANGULAR — CINE",
+        "description": "Aplicación Angular para descubrir películas en cartelera, buscar títulos y consultar sus detalles. Integra TMDB para mostrar pósteres, puntuaciones, sinopsis y reparto, con carrusel destacado y carga incremental.",
+        "lede": "Un catálogo de cine conectado a TMDB con cartelera, búsqueda y fichas detalladas.",
+        "role": "Desarrollador Frontend",
+        "client": "Proyecto personal",
+        "challengeBody": "El reto fue organizar varias formas de descubrir películas en una interfaz fluida: estrenos destacados, una cartelera extensa, búsqueda por texto y fichas con reparto. La aplicación combina consultas HTTP tipadas con componentes reutilizables y navegación por rutas.",
+        "built": [
+          {
+            "title": "Cartelera y carga incremental",
+            "description": "Carrusel destacado y cuadrícula de pósteres con carga de nuevas páginas al avanzar por la cartelera, evitando solicitudes duplicadas mientras hay una petición activa."
+          },
+          {
+            "title": "Búsqueda de películas",
+            "description": "Consulta de resultados en TMDB a partir del término ingresado y presentación en una cuadrícula reutilizable de pósteres."
+          },
+          {
+            "title": "Detalles y reparto",
+            "description": "Ficha de película con sinopsis, valoración y reparto; los datos de detalle y créditos se solicitan en paralelo y se presentan en un carrusel de actores."
+          },
+          {
+            "title": "Arquitectura Angular modular",
+            "description": "Separación de páginas, componentes, servicio TMDB, interfaces tipadas y un pipe de pósteres que construye las URL de imagen y usa una alternativa cuando falta una foto."
+          }
+        ]
+      },
+      "rickAndMorty": {
+        "title": "Rick and Morty — Explorador de personajes",
+        "category": "APLICACIÓN FULL STACK — API REST",
+        "description": "Aplicación web para explorar personajes de Rick and Morty con búsqueda, paginación y vista de detalle. Integra la API pública con un backend propio en Node.js, Express y MySQL para gestionar cuentas, favoritos y comentarios.",
+        "lede": "Explorador de personajes con favoritos, comentarios y autenticación basada en roles.",
+        "role": "Desarrollador Full Stack",
+        "client": "Proyecto personal",
+        "challengeBody": "El reto fue combinar una experiencia de exploración fluida con funciones persistentes de usuario. La aplicación consume la API pública para los personajes y una API propia para autenticación, favoritos y comentarios, con permisos diferenciados para usuarios y administradores.",
+        "built": [
+          {
+            "title": "Exploración de personajes",
+            "description": "Listado paginado, búsqueda por nombre y consulta de detalles de personajes usando la API pública de Rick and Morty."
+          },
+          {
+            "title": "Cuentas y autenticación",
+            "description": "Registro e inicio de sesión con contraseñas cifradas con bcrypt y sesiones mediante tokens JWT."
+          },
+          {
+            "title": "Favoritos y comentarios",
+            "description": "Persistencia de personajes favoritos y comentarios en MySQL; cada usuario gestiona sus propios comentarios y el administrador puede moderarlos."
+          },
+          {
+            "title": "API REST y control de acceso",
+            "description": "Backend con Node.js, Express y MySQL, organizado por rutas, controladores, servicios y modelos, con middleware de autenticación y permisos por rol."
+          }
+        ]
+      },
+      "microcredits": {
+        "title": "Sistema Universitario de Microcréditos",
+        "category": "PLATAFORMA WEB — PHP / MYSQL",
+        "description": "Aplicación web académica para consultar recursos universitarios y gestionar solicitudes de préstamo. Incluye catálogo de equipos y salas, control de disponibilidad y un modelo preparado para solicitudes de microcrédito monetario.",
+        "lede": "Una plataforma MVC para organizar recursos, solicitudes y préstamos de la comunidad universitaria.",
+        "role": "Desarrollador Full Stack",
+        "client": "Proyecto académico · Universidad Unicomfacauca",
+        "challengeBody": "El reto fue centralizar el inventario de recursos universitarios y el ciclo de sus solicitudes en una aplicación sencilla de operar. El sistema relaciona usuarios, productos, categorías y estados de préstamo, mientras mantiene actualizada la disponibilidad de los recursos.",
+        "built": [
+          {
+            "title": "Catálogo e inventario",
+            "description": "Consulta de equipos tecnológicos y salas de estudio con imágenes, descripción, condiciones de uso y unidades disponibles."
+          },
+          {
+            "title": "Solicitudes de préstamo",
+            "description": "Los usuarios registrados seleccionan un recurso, indican el motivo y la fecha prevista de devolución para enviar su solicitud."
+          },
+          {
+            "title": "Seguimiento y disponibilidad",
+            "description": "Consulta de préstamos propios, cancelación de solicitudes pendientes y registro de devoluciones con actualización de inventario."
+          },
+          {
+            "title": "Arquitectura MVC y datos",
+            "description": "Aplicación en PHP nativo organizada en modelos, vistas y controladores, conectada a MySQL y con roles de estudiante y administrador."
+          }
+        ]
+      }
+    }
+  },
+  "stack": {
+    "sectionLabel": "STACK & HERRAMIENTAS",
+    "title": "LO QUE USO",
+    "hint": "Pasá el cursor por una categoría para aislarla, o por una tecnología para ver su rol.",
+    "ariaSection": "Stack y herramientas",
+    "ariaCategories": "Categorías",
+    "ariaTechnologies": "Tecnologías",
+    "categories": {
+      "frontend": "FRONTEND",
+      "backend": "BACKEND",
+      "datos": "DATOS",
+      "tooling": "TOOLING"
+    },
+    "categoriesAria": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "datos": "Datos",
+      "tooling": "Tooling"
+    },
+    "categoryAria": "{name}, {count} tecnologías",
+    "techAria": "{name} — {category}, {role}"
+  },
+  "metadata": {
+    "description": "Portfolio de Luis Mutis, desarrollador Full Stack. Proyectos, experiencia y formación en desarrollo web."
+  },
+  "education": {
+    "sectionLabel": "FORMACIÓN & CERTIFICACIONES",
+    "title": "APRENDIZAJE",
+    "ariaSection": "Formación y certificaciones",
+    "ariaList": "Lista de estudios y certificaciones",
+    "items": {
+      "ies": "Ingeniería de Sistemas",
+      "ies-data": "Diplomado en Ingeniería y Ciencia de Datos Aplicada",
+      "english-level": "English Does Work — Level 3",
+      "sena-technical": "Técnico en Programación de Software",
+      "c-mayor": "Técnico Laboral por Competencias en Auxiliar de Sistemas"
+    }
+  },
+  "contact": {
+    "sectionLabel": "CONTACTO",
+    "titleLead": "HABLE",
+    "titleAccent": "MOS",
+    "writeMe": "ESCRIBEME",
+    "socials": "REDES",
+    "status": "ESTADO",
+    "available": "Disponible — Cauca, COL",
+    "localTime": "Hora local ",
+    "allRightsReserved": "Todos los derechos reservados.",
+    "ariaSection": "Contacto",
+    "ariaFooter": "Pie de página",
+    "ariaSocial": "{name} (abre en una pestaña nueva)"
+  }
+}

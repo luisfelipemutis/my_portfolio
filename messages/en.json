@@ -1,0 +1,252 @@
+{
+  "nav": {
+    "education": "Education",
+    "skipToContent": "Skip to main content",
+    "primaryNavigation": "Primary navigation",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "activateLightMode": "Activate light mode",
+    "activateDarkMode": "Activate dark mode",
+    "changeLanguage": "Change language"
+  },
+  "redesign": {
+    "navigation": {
+      "about": "About",
+      "skills": "Skills",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "greeting": "Hello, I'm",
+    "role": "Full Stack Developer",
+    "hire": "Let's talk",
+    "viewProjects": "View projects",
+    "download": "Download CV",
+    "experience": "Years of experience",
+    "technologyCount": "Technologies",
+    "location": "Location",
+    "locationValue": "Cauca, COL",
+    "summaryAria": "Highlights",
+    "findMeOn": "Find me on",
+    "aboutTitle": "About me",
+    "moreAbout": "More about me",
+    "featured": "Featured projects",
+    "viewCase": "View case",
+    "backToTop": "Back to top"
+  },
+  "hero": {
+    "ariaLabel": "Hero — Introduction",
+    "sectionLabel": "FULL STACK DEVELOPER",
+    "description": "With more than five years of experience turning complex requirements into fast, clean and reliable web and mobile platforms.",
+    "localTime": "LOCAL TIME",
+    "available": "AVAILABLE FOR WORK"
+  },
+  "about": {
+    "description1": "I am a Systems Engineer with more than five years of experience designing, developing and maintaining enterprise platforms that operate in high-availability environments. I specialize in backend and full-stack development with Java (Spring Boot) and Node.js, as well as native Android mobile applications. I have participated in the full lifecycle of core products and mission-critical systems for high-profile clients, delivering stable, secure and efficient solutions.",
+    "description2": "I focus on writing clean, maintainable code by rigorously applying SOLID principles, design patterns and Clean Code standards. I complement my architecture work with database optimization (MySQL and PostgreSQL), continuous delivery and data analysis to turn complex requirements into tools that truly add value.",
+    "headlineMain": "I build useful, scalable software",
+    "headlineSub": "to solve real-world problems.",
+    "flip": {
+      "toPhoto": "View real photo",
+      "toAscii": "View ASCII"
+    },
+    "photoAlt": "Photo of Luis Mutis",
+    "photoTag": "// PHOTO",
+    "asciiAlt": "Portrait of Luis Mutis rendered in ASCII characters that react to mouse movement"
+  },
+  "projects": {
+    "sectionTitle": "Projects",
+    "ariaList": "Project list",
+    "previousProjects": "Previous projects",
+    "nextProjects": "Next projects",
+    "viewProject": "View project {title}",
+    "closeDetails": "Close project details",
+    "detail": {
+      "projectLabel": "PROJECT",
+      "figOverview": "FIG. 01 — OVERVIEW",
+      "challengeLabel": "THE CHALLENGE",
+      "builtLabel": "WHAT I BUILT",
+      "architecture": "ARCHITECTURE",
+      "resultsLabel": "RESULTS",
+      "galleryLabel": "GALLERY",
+      "comingSoon": "// COMING SOON",
+      "nextProject": "NEXT PROJECT",
+      "metaRole": "ROLE",
+      "metaYear": "YEAR",
+      "metaClient": "CLIENT",
+      "metaStack": "STACK",
+      "ariaArticle": "Case study: {title}",
+      "ariaChallenge": "The challenge",
+      "ariaBuilt": "What I built",
+      "ariaResults": "Results",
+      "ariaGallery": "Gallery",
+      "ariaNext": "Next project",
+      "ariaViewNext": "View project {title}"
+    },
+    "buttons": {
+      "gitButton": "View in Github",
+      "webButton": "Go to the website"
+    },
+    "items": {
+      "hotelAnalytics": {
+        "title": "Hotel Data Analytics Solution",
+        "category": "DATA ANALYTICS — BUSINESS INTELLIGENCE",
+        "description": "Hotel analytics project that transforms 70,882 reservation and guest records into a dimensional data warehouse ready for BI tools. It includes data cleaning, anonymization, Kimball models, Python ETL and Apache Airflow orchestration.",
+        "lede": "End-to-end analytics pipeline that turns hotel reservations into a dimensional model ready for business intelligence.",
+        "role": "Data Analyst & Data Engineer",
+        "client": "Final project · Data Analytics Diploma",
+        "challengeBody": "The challenge was integrating a transactional dataset with 79 columns, personal data and multiple operational variables into a reliable analytics solution. The goal was to implement CRISP-DM and Kimball, automate dimensional loads and produce useful dashboards for commercial decisions.",
+        "built": [
+          {
+            "title": "Data preparation and quality",
+            "description": "Data exploration with profiles, distributions, correlations and outlier detection. Cleaning, PII anonymization, date standardization and generation of Parquet and Excel datasets."
+          },
+          {
+            "title": "Kimball dimensional model",
+            "description": "Design of a Fact_Reservas table and eight dimensions: date, segment, channel, room, guest, guest context, company and season."
+          },
+          {
+            "title": "Automated ETL",
+            "description": "Python scripts extract processed data, build dimensions and load fact records while preserving referential integrity. Apache Airflow runs the schema and parallel loads."
+          },
+          {
+            "title": "Containers and visualization",
+            "description": "Reproducible Docker Compose environment with MySQL and PostgreSQL, plus a Power BI dashboard covering general metrics, target audiences, segments, channels and temporal patterns."
+          }
+        ]
+      },
+      "movieExplorer": {
+        "title": "Movie Explorer — TMDB",
+        "category": "ANGULAR APP — MOVIES",
+        "description": "An Angular app for discovering movies in theaters, searching titles and viewing detailed movie pages. It integrates TMDB to display posters, ratings, overviews and cast, with a featured carousel and incremental loading.",
+        "lede": "A TMDB-powered movie catalog with current releases, search and detailed pages.",
+        "role": "Frontend Developer",
+        "client": "Personal project",
+        "challengeBody": "The challenge was bringing several movie discovery flows into one smooth interface: featured releases, a large now-playing catalog, text search and cast-focused detail pages. The app combines typed HTTP requests with reusable components and route-based navigation.",
+        "built": [
+          {
+            "title": "Now playing and incremental loading",
+            "description": "A featured carousel and poster grid that fetches additional pages as the user scrolls, while preventing duplicate requests during an active load."
+          },
+          {
+            "title": "Movie search",
+            "description": "Search TMDB using the submitted query and display matching results in a reusable poster grid."
+          },
+          {
+            "title": "Movie details and cast",
+            "description": "Movie pages show the overview, rating and cast; details and credits are requested in parallel, with actors presented in a carousel."
+          },
+          {
+            "title": "Modular Angular architecture",
+            "description": "Separation of pages, reusable components, a TMDB service, typed interfaces and a poster pipe that builds image URLs and provides a fallback when artwork is missing."
+          }
+        ]
+      },
+      "rickAndMorty": {
+        "title": "Rick and Morty Character Explorer",
+        "category": "FULL-STACK APPLICATION — REST API",
+        "description": "A web app for exploring Rick and Morty characters with search, pagination and detailed profiles. It combines the public API with a custom Node.js, Express and MySQL backend for accounts, favorites and comments.",
+        "lede": "A character explorer with favorites, comments and role-based authentication.",
+        "role": "Full Stack Developer",
+        "client": "Personal project",
+        "challengeBody": "The challenge was combining a smooth browsing experience with persistent user features. The app consumes the public API for character data and a custom API for authentication, favorites and comments, with separate permissions for regular users and administrators.",
+        "built": [
+          {
+            "title": "Character discovery",
+            "description": "Paginated character listings, name search and character details powered by the public Rick and Morty API."
+          },
+          {
+            "title": "Accounts and authentication",
+            "description": "User registration and sign-in with bcrypt password hashing and JWT-based sessions."
+          },
+          {
+            "title": "Favorites and comments",
+            "description": "Characters and comments are persisted in MySQL; users manage their own comments while administrators can moderate them."
+          },
+          {
+            "title": "REST API and access control",
+            "description": "Node.js, Express and MySQL backend organized into routes, controllers, services and models, with authentication middleware and role-based permissions."
+          }
+        ]
+      },
+      "microcredits": {
+        "title": "University Microcredit System",
+        "category": "WEB APPLICATION — PHP / MYSQL",
+        "description": "An academic web application for browsing university resources and managing loan requests. It includes an equipment and study-room catalog, availability tracking, and a data model prepared for monetary microcredit applications.",
+        "lede": "An MVC platform for organizing university resources, requests and loans.",
+        "role": "Full Stack Developer",
+        "client": "Academic project · Unicomfacauca University",
+        "challengeBody": "The challenge was centralizing the university resource inventory and its request lifecycle in an easy-to-use application. The system connects users, products, categories and loan statuses while keeping resource availability up to date.",
+        "built": [
+          {
+            "title": "Catalog and inventory",
+            "description": "Browse technology equipment and study rooms with images, descriptions, usage conditions and available quantities."
+          },
+          {
+            "title": "Loan requests",
+            "description": "Registered users choose a resource, provide a reason and expected return date, then submit their request."
+          },
+          {
+            "title": "Request tracking and availability",
+            "description": "Users can review their loans, cancel pending requests and record returns, with inventory availability updated accordingly."
+          },
+          {
+            "title": "MVC architecture and data",
+            "description": "A native PHP application organized into models, views and controllers, connected to MySQL and supporting student and administrator roles."
+          }
+        ]
+      }
+    }
+  },
+  "stack": {
+    "sectionLabel": "STACK & TOOLS",
+    "title": "WHAT I USE",
+    "hint": "Hover a category to isolate it, or a technology to see its role.",
+    "ariaSection": "Stack and tools",
+    "ariaCategories": "Categories",
+    "ariaTechnologies": "Technologies",
+    "categories": {
+      "frontend": "FRONTEND",
+      "backend": "BACKEND",
+      "datos": "DATA",
+      "tooling": "TOOLING"
+    },
+    "categoriesAria": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "datos": "Data",
+      "tooling": "Tooling"
+    },
+    "categoryAria": "{name}, {count} technologies",
+    "techAria": "{name} — {category}, {role}"
+  },
+  "metadata": {
+    "description": "Portfolio of Luis Mutis, a Full Stack developer. Projects, experience, and education in web development."
+  },
+  "education": {
+    "sectionLabel": "EDUCATION & CERTIFICATIONS",
+    "title": "LEARNING",
+    "ariaSection": "Education and certifications",
+    "ariaList": "List of studies and certifications",
+    "items": {
+      "ies": "Systems Engineering",
+      "ies-data": "Diploma in Applied Engineering and Data Science",
+      "english-level": "English Does Work — Level 3",
+      "sena-technical": "Software Programming Technician",
+      "c-mayor": "Labor Technician in Systems Assistant Competencies"
+    }
+  },
+  "contact": {
+    "sectionLabel": "CONTACT",
+    "titleLead": "LET'S",
+    "titleAccent": "TALK",
+    "writeMe": "WRITE ME",
+    "socials": "SOCIALS",
+    "status": "STATUS",
+    "available": "Available — Cauca, COL",
+    "localTime": "Local time ",
+    "allRightsReserved": "All rights reserved.",
+    "ariaSection": "Contact",
+    "ariaFooter": "Footer",
+    "ariaSocial": "{name} (opens in a new tab)"
+  }
+}

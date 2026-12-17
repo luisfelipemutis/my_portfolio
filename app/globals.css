@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fuentes globales, asignadas desde next/font. */
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+
+  /* Paleta semántica del diseño actual. */
+  --color-bg: #080b12;
+  --color-bg-card: #0d121b;
+  --color-bg-warm: #0b1018;
+  --color-bg-warm-hover: #111621;
+  --color-text: #f1f2f8;
+  --color-muted: #aeb3c0;
+  --color-faint: #858b9a;
+  --color-border: #252b3b;
+  --color-accent: #a194ff;
+
+  /* Easings y animaciones compartidas. */
+  --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --animate-blink: blink 1.4s infinite;
+}
+
+/* Tokens específicos del diseño actual; los consumen clases Tailwind arbitrarias. */
+:root {
+  --portfolio-page: #080b12;
+  --portfolio-header: #080b12;
+  --portfolio-surface: #0a0e15;
+  --portfolio-surface-alt: #0b1018;
+  --portfolio-card: #0d121b;
+  --portfolio-card-strong: #111621;
+  --portfolio-text: #aeb3c0;
+  --portfolio-text-subtle: #c4c7d1;
+  --portfolio-text-strong: #f1f2f8;
+  --portfolio-text-bright: #f4f5fb;
+  --portfolio-faint: #858b9a;
+  --portfolio-border: #252b3b;
+  --portfolio-border-soft: rgb(255 255 255 / 6%);
+  --portfolio-accent: #a194ff;
+  --portfolio-accent-hi: #b7aaff;
+  --portfolio-accent-strong: #8974ff;
+  --portfolio-stats-background: linear-gradient(110deg, #0d121c, #0a0e16);
+  --portfolio-overlay-background: rgb(17 22 33 / 93%);
+  --portfolio-overlay-border: #252c3b;
+  --portfolio-image-background: #151a25;
+
+  /* Fallback SSR para el navbar; el componente publica la altura medida. */
+  --header-h: 88.8px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 72.4px;
+  }
+}
+
+/* Al usar tema claro, Next Themes deja la clase `dark` fuera del elemento raíz. */
+:root:not(.dark) {
+  /* Tokens semánticos del diseño actual. */
+  --color-bg: #f2f4f8;
+  --color-bg-card: #ffffff;
+  --color-bg-warm: #f7f8fc;
+  --color-bg-warm-hover: #e9edf5;
+  --color-text: #202334;
+  --color-muted: #555e70;
+  --color-faint: #727d91;
+  --color-border: #d8deea;
+  --color-accent: #6853dc;
+
+  /* Paleta clara del diseño actual. */
+  --portfolio-page: #f2f4f8;
+  --portfolio-header: #ffffff;
+  --portfolio-surface: #ffffff;
+  --portfolio-surface-alt: #f7f8fc;
+  --portfolio-card: #ffffff;
+  --portfolio-card-strong: #f0f2f8;
+  --portfolio-text: #555e70;
+  --portfolio-text-subtle: #495064;
+  --portfolio-text-strong: #202334;
+  --portfolio-text-bright: #171b2a;
+  --portfolio-faint: #727d91;
+  --portfolio-border: #d8deea;
+  --portfolio-border-soft: rgb(28 36 58 / 10%);
+  --portfolio-accent: #6853dc;
+  --portfolio-accent-hi: #5741c4;
+  --portfolio-accent-strong: #5d48d0;
+  --portfolio-stats-background: linear-gradient(110deg, #ffffff, #edf0f7);
+  --portfolio-overlay-background: rgb(255 255 255 / 93%);
+  --portfolio-overlay-border: #d8deea;
+  --portfolio-image-background: #e6e9f1;
+}
+
+/* Scroll suave para anchors; se desactiva si se prefiere menos movimiento. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
