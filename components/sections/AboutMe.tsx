@@ -14,8 +14,8 @@ const PortfolioAbout = () => {
 
   return (
     <section
-      id="redesign-about"
-      aria-labelledby="redesign-about-title"
+      id="about"
+      aria-labelledby="about-title"
       className="relative isolate flex min-h-[calc(100svh-var(--header-h))] scroll-mt-(--header-h) flex-col border-t border-[var(--portfolio-border-soft)] bg-[var(--portfolio-surface)] px-[clamp(20px,4vw,48px)] pt-[38px] pb-[42px] max-[700px]:pt-7 max-[700px]:pb-[30px]"
     >
       <BackgroundCanvasImpl scope="section" />
@@ -53,7 +53,7 @@ const PortfolioAbout = () => {
           </div>
 
           <div className="max-w-[680px]">
-            <h2 id="redesign-about-title" className="text-balance text-[clamp(28px,3.8vw,48px)] font-bold leading-[1.1] tracking-[-0.045em] text-[var(--portfolio-text-strong)]">
+            <h2 id="about-title" className="text-balance text-[clamp(28px,3.8vw,48px)] font-bold leading-[1.1] tracking-[-0.045em] text-[var(--portfolio-text-strong)]">
               {tAbout('headlineMain')} <em className="text-[var(--portfolio-accent)] not-italic">{tAbout('headlineSub')}</em>
             </h2>
             <div className="mt-6 grid gap-4 text-[clamp(13px,1.1vw,15px)] leading-[1.85] text-[var(--portfolio-text)]">
@@ -61,7 +61,7 @@ const PortfolioAbout = () => {
               <p>{tAbout('description2')}</p>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a href="#formacion" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] bg-[var(--portfolio-accent-strong)] px-4 text-[12px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-surface)] motion-reduce:transition-none">
+              <a href="#education" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] bg-[var(--portfolio-accent-strong)] px-4 text-[12px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-surface)] motion-reduce:transition-none">
                 {t('moreAbout')}<FiArrowUpRight aria-hidden="true" />
               </a>
             </div>

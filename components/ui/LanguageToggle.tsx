@@ -25,7 +25,7 @@ const LOCALES: ReadonlyArray<{ code: Locale; label: string }> = [
 ]
 
 function saveContactScrollPosition(locale: Locale, pathname: string) {
-  const contact = document.getElementById('contacto')
+  const contact = document.getElementById('contact')
   const bounds = contact?.getBoundingClientRect()
   if (!contact || !bounds || bounds.top >= window.innerHeight || bounds.bottom <= 0) return
 
@@ -78,7 +78,7 @@ export default function LanguageToggle({ variant = 'default' }: LanguageTogglePr
     let secondFrame = 0
     const firstFrame = requestAnimationFrame(() => {
       secondFrame = requestAnimationFrame(() => {
-        const contact = document.getElementById('contacto')
+        const contact = document.getElementById('contact')
         const anchor = saved.anchor === 'footer' ? contact?.querySelector('footer') : contact
         if (!anchor) return
         try {

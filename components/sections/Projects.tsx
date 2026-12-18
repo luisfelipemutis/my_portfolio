@@ -182,7 +182,7 @@ const FeaturedProjectsSection = () => {
   })
 
   return (
-    <section className="flex min-h-[calc(100dvh-var(--header-h))] scroll-mt-(--header-h) flex-col px-[clamp(20px,4vw,48px)] pt-[31px] pb-[clamp(40px,6vw,80px)] max-[700px]:pt-[27px]" id="redesign-projects">
+    <section className="flex min-h-[calc(100dvh-var(--header-h))] scroll-mt-(--header-h) flex-col px-[clamp(20px,4vw,48px)] pt-[31px] pb-[clamp(40px,6vw,80px)] max-[700px]:pt-[27px]" id="projects">
       <div className="mx-auto flex w-full max-w-420 flex-1 flex-col">
         <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
           <p className={SECTION_KICKER}>

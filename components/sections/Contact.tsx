@@ -91,7 +91,7 @@ const Contact = () => {
 
   return (
     <section
-      id="contacto"
+      id="contact"
       aria-label={t('ariaSection')}
       className="relative isolate w-full scroll-mt-(--header-h) overflow-x-clip border-t border-[var(--portfolio-border)] bg-[var(--portfolio-page)] px-[clamp(20px,4vw,48px)] pt-[clamp(56px,9vw,130px)] pb-0"
     >
@@ -225,7 +225,13 @@ const Contact = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>{contactInfo.location.toUpperCase()}</span>
-            <a href="#main-content" className="group inline-flex min-h-11 items-center gap-2 rounded-md font-sans text-[12px] font-semibold tracking-normal text-[var(--portfolio-text-strong)] no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none">
+            <a
+              href="#hero"
+              onClick={(event) => {
+                event.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'auto' })
+                window.history.replaceState(null, '', '#hero')
+              }} className="group inline-flex min-h-11 items-center gap-2 rounded-md font-sans text-[12px] font-semibold tracking-normal text-[var(--portfolio-text-strong)] no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none">
               {tRedesign('backToTop')}
               <FiArrowUp aria-hidden="true" className="text-[15px] transition-transform group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0" />
             </a>

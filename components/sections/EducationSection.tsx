@@ -115,7 +115,7 @@ const EducationSection = () => {
 
   return (
     <section
-      id="formacion"
+      id="education"
       aria-label={t('ariaSection')}
       className="w-full scroll-mt-(--header-h) overflow-x-clip border-b-[1.5px] border-border bg-bg-warm px-[clamp(20px,4vw,48px)] py-[clamp(32px,5vw,64px)]"
     >

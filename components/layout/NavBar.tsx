@@ -17,11 +17,11 @@ type NavLabelKey = 'about' | 'skills' | 'projects' | 'education' | 'contact'
 type NavItem = { href: string; labelKey: NavLabelKey }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: '#redesign-about', labelKey: 'about' },
+  { href: '#about', labelKey: 'about' },
   { href: '#stack', labelKey: 'skills' },
-  { href: '#redesign-projects', labelKey: 'projects' },
-  { href: '#formacion', labelKey: 'education' },
-  { href: '#contacto', labelKey: 'contact' },
+  { href: '#projects', labelKey: 'projects' },
+  { href: '#education', labelKey: 'education' },
+  { href: '#contact', labelKey: 'contact' },
 ] as const
 
 interface NavLinkProps {
@@ -140,12 +140,13 @@ export default function NavBar() {
       <nav aria-label={tNav('primaryNavigation')} id="redesign-nav-menu">
         <div className="flex items-center justify-between gap-6">
           <a
-            href={sectionHref('#top')}
+            href={sectionHref('#hero')}
             onClick={(event) => {
               if (isHome && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                 event.preventDefault()
                 closeMenu()
                 window.scrollTo({ top: 0, behavior: 'auto' })
+                window.history.replaceState(null, '', '#hero')
               }
             }}
             aria-label="Luis Mutis"

@@ -20,7 +20,7 @@ const PortfolioHero = () => {
 
   return (
     <div id="main-content" tabIndex={-1} className="flex min-h-[calc(100svh-var(--header-h))] scroll-mt-(--header-h) flex-col overflow-x-clip bg-[var(--portfolio-page)] text-[var(--portfolio-text-strong)] focus:outline-none">
-      <section className="relative mx-auto grid min-h-[425px] w-[calc(100%_-_clamp(40px,8vw,96px))] max-w-420 flex-1 grid-cols-[1.02fr_0.98fr] grid-rows-[auto_1fr] items-center gap-6 overflow-hidden pt-[38px] pb-[22px] max-[980px]:min-h-[385px] max-[700px]:grid-cols-1 max-[700px]:grid-rows-none max-[700px]:gap-1 max-[700px]:pt-[27px] max-[700px]:pb-[18px]" id="redesign-home" aria-label={tHero('ariaLabel')}>
+      <section className="relative mx-auto grid min-h-[425px] w-[calc(100%_-_clamp(40px,8vw,96px))] max-w-420 flex-1 grid-cols-[1.02fr_0.98fr] grid-rows-[auto_1fr] items-center gap-6 overflow-hidden pt-[38px] pb-[22px] max-[980px]:min-h-[385px] max-[700px]:grid-cols-1 max-[700px]:grid-rows-none max-[700px]:gap-1 max-[700px]:pt-[27px] max-[700px]:pb-[18px]" id="hero" aria-label={tHero('ariaLabel')}>
         <div className="col-span-2 flex flex-wrap items-center justify-between gap-3 max-[700px]:col-span-1 max-[700px]:mb-5">
           <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--portfolio-accent)]">
             <span aria-hidden="true">[ 01 ]</span>{'  '}{tHero('sectionLabel')}
@@ -36,8 +36,8 @@ const PortfolioHero = () => {
           <h2 className="mt-[11px] text-[clamp(18px,2.3vw,26px)] font-semibold tracking-[-0.04em] text-[var(--portfolio-text-strong)]">{t('role')}</h2>
           <p className="mt-[17px] max-w-[460px] text-[13px] leading-[1.85] text-[var(--portfolio-text)] max-[700px]:max-w-[530px]">{tHero('description')}</p>
           <div className="mt-[21px] flex flex-wrap gap-3">
-            <a className={PRIMARY_BUTTON} href="#contacto">{t('hire')}<FiArrowRight aria-hidden="true" /></a>
-            <a className={SECONDARY_BUTTON} href="#redesign-projects">{t('viewProjects')}<FiArrowDownRight aria-hidden="true" /></a>
+            <a className={PRIMARY_BUTTON} href="#contact">{t('hire')}<FiArrowRight aria-hidden="true" /></a>
+            <a className={SECONDARY_BUTTON} href="#projects">{t('viewProjects')}<FiArrowDownRight aria-hidden="true" /></a>
           </div>
           <div className="mt-[21px] flex items-center gap-[13px] text-[11px] text-[var(--portfolio-text-subtle)]">
             <span>{t('findMeOn')}</span>
