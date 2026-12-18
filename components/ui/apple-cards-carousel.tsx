@@ -99,17 +99,17 @@ export function Card({ src, title, category, stack, label, layoutId, onClick }: 
       onClick={onClick}
       aria-label={label}
       aria-haspopup="dialog"
-      className="group relative flex h-[390px] w-full flex-col overflow-hidden rounded-[24px] border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] text-left transition-[border-color,box-shadow] duration-300 hover:border-[var(--portfolio-accent)] hover:shadow-[0_18px_40px_rgb(0_0_0_/_18%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-page)] motion-reduce:transition-none sm:h-[480px]"
+      className="group relative flex h-[390px] w-full flex-col overflow-hidden rounded-xl border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] text-left transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[var(--portfolio-accent)] hover:shadow-[0_18px_40px_rgb(0_0_0_/_18%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-page)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:h-[480px]"
     >
       <Image src={src} alt="" fill sizes="(max-width: 640px) 82vw, (max-width: 1024px) 360px, 400px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black/90" />
       <span className="relative z-10 block p-6 sm:p-8">
-        <span className="block text-sm font-medium text-white">{category}</span>
+        <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-white/85">{category}</span>
         <span className="mt-2 block text-balance text-[clamp(22px,2.4vw,30px)] font-bold leading-tight tracking-[-0.035em] text-white">{title}</span>
       </span>
       <span className="relative z-10 mt-auto flex w-full items-end justify-between gap-4 p-6 sm:p-8">
         <span className="text-sm leading-relaxed text-white">{stack}</span>
-        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 bg-black/50 text-white transition-colors group-hover:border-[var(--portfolio-accent)] group-hover:bg-[var(--portfolio-accent-strong)] motion-reduce:transition-none">
+        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-lg border border-white/40 bg-black/50 text-white transition-[border-color,background,transform] group-hover:-translate-y-0.5 group-hover:border-[var(--portfolio-accent)] group-hover:bg-[var(--portfolio-accent-strong)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
           <FiArrowUpRight className="text-lg" />
         </span>
       </span>

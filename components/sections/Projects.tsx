@@ -37,6 +37,29 @@ function ProjectModal({ project, locale, reducedMotion, onClose }: ProjectModalP
   const titleId = `project-modal-title-${project.slug}`
   const descriptionId = `project-modal-description-${project.slug}`
 
+  const closeModal = () => {
+    if (reducedMotion) {
+      dialogRef.current?.close()
+      onClose()
+      return
+    }
+
+    if (dialogRef.current) {
+      dialogRef.current.animate(
+        [
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+          { opacity: 0, transform: 'translateY(28px) scale(0.955)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+      ).finished.finally(() => {
+        dialogRef.current?.close()
+        onClose()
+      })
+    } else {
+      onClose()
+    }
+  }
+
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
@@ -65,7 +88,7 @@ function ProjectModal({ project, locale, reducedMotion, onClose }: ProjectModalP
       aria-describedby={descriptionId}
       onCancel={(event) => {
         event.preventDefault()
-        onClose()
+        closeModal()
       }}
       onKeyDown={(event) => {
         if (event.key !== 'Tab') return
@@ -85,55 +108,54 @@ function ProjectModal({ project, locale, reducedMotion, onClose }: ProjectModalP
         }
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
+        if (event.target === event.currentTarget) closeModal()
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.2 }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain border-0 bg-transparent p-4 text-[var(--portfolio-text-strong)] backdrop:bg-black/70 backdrop:backdrop-blur-sm sm:p-8"
+      transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain border-0 bg-transparent p-3 text-[var(--portfolio-text-strong)] backdrop:bg-black/75 backdrop:backdrop-blur-md sm:p-6"
     >
       <div
         className="flex min-h-full items-center justify-center"
         onClick={(event) => {
-          if (event.target === event.currentTarget) onClose()
+          if (event.target === event.currentTarget) closeModal()
         }}
       >
         <motion.article
-          layoutId={reducedMotion ? undefined : `project-card-${project.slug}`}
-          initial={reducedMotion ? false : { opacity: 0.9 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: reducedMotion ? 1 : 0.9 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="relative w-full max-w-[760px] overflow-hidden rounded-xl border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] shadow-[0_24px_80px_rgb(0_0_0_/_35%)]"
+          initial={reducedMotion ? false : { opacity: 0, y: 36, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 28, scale: 0.955 }}
+          transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full max-w-[920px] overflow-hidden rounded-xl border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] shadow-[0_28px_96px_rgb(0_0_0_/_42%)]"
         >
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={onClose}
+            onClick={closeModal}
             aria-label={tProjects('closeDetails')}
-            className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-lg border border-white/25 bg-black/75 text-white transition-[border-color,background,transform] hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             <FiX aria-hidden="true" className="text-xl" />
           </button>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--portfolio-image-background)]">
+          <div className="relative aspect-[16/8.5] w-full overflow-hidden border-b border-[var(--portfolio-border)] bg-[var(--portfolio-image-background)] sm:aspect-[16/7.5]">
             <Image src={project.image} alt="" fill sizes="(max-width: 760px) 100vw, 760px" className="object-cover" />
           </div>
 
-          <div className="p-6 sm:p-8">
-            <p className="text-xs font-medium tracking-wide text-[var(--portfolio-accent)]">{tProjects(project.category)}</p>
-            <h2 id={titleId} className="mt-2 text-[clamp(25px,3vw,36px)] font-bold leading-tight tracking-[-0.04em] text-[var(--portfolio-text-bright)]">{title}</h2>
+          <div className="p-5 sm:p-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--portfolio-accent)]">{tProjects(project.category)}</p>
+            <h2 id={titleId} className="mt-2 text-[clamp(26px,3.5vw,42px)] font-bold leading-[1.05] tracking-[-0.05em] text-[var(--portfolio-text-bright)]">{title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--portfolio-text)]">{project.stack.join(' / ')}</p>
-            <p id={descriptionId} className="mt-6 max-w-[65ch] text-sm leading-[1.8] text-[var(--portfolio-text)]">{tProjects(project.description)}</p>
+            <p id={descriptionId} className="mt-5 max-w-[70ch] text-[13px] leading-[1.75] text-[var(--portfolio-text)]">{tProjects(project.description)}</p>
 
-            <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--portfolio-border)] pt-5 text-sm sm:grid-cols-3">
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[var(--portfolio-border)] pt-4 text-sm sm:grid-cols-3">
               <div><dt className="text-xs text-[var(--portfolio-faint)]">{tProjects('detail.metaRole')}</dt><dd className="mt-1 text-[var(--portfolio-text-strong)]">{tProjects(project.role)}</dd></div>
               <div><dt className="text-xs text-[var(--portfolio-faint)]">{tProjects('detail.metaYear')}</dt><dd className="mt-1 text-[var(--portfolio-text-strong)]">{project.year}</dd></div>
               <div><dt className="text-xs text-[var(--portfolio-faint)]">{tProjects('detail.metaClient')}</dt><dd className="mt-1 text-[var(--portfolio-text-strong)]">{tProjects(project.client)}</dd></div>
             </dl>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <a href={`/${locale}/proyectos/${project.slug}`} className="inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[var(--portfolio-accent-strong)] px-5 text-[12px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-card)]">
                 {t('viewCase')}<FiArrowUpRight aria-hidden="true" />
               </a>
