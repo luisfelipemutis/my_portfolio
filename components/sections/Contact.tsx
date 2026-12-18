@@ -143,7 +143,7 @@ const Contact = () => {
             <address className="not-italic">
               <a
                 href={`mailto:${contactInfo.email}`}
-                className="block break-all font-sans text-[clamp(15px,1.7vw,22px)] tracking-[-0.01em] text-text no-underline transition-colors duration-300 ease-signature hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center rounded-lg border border-[var(--portfolio-border)] px-4 py-2 font-sans text-[clamp(14px,1.4vw,18px)] tracking-[-0.01em] text-[var(--portfolio-text-bright)] no-underline transition-[border-color,background,transform,color] duration-300 ease-signature hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-alt)] hover:text-[var(--portfolio-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-page)]"
               >
                 {contactInfo.email}
               </a>
@@ -167,7 +167,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t('ariaSocial', { name: s.label })}
-                    className="inline-flex min-h-11 w-fit items-center gap-3 rounded-md font-sans text-[clamp(18px,2vw,22px)] font-medium text-muted no-underline transition-colors duration-300 ease-signature hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none"
+                    className="inline-flex min-h-11 w-fit items-center gap-3 rounded-lg border border-[var(--portfolio-border)] px-4 py-2 font-sans text-[clamp(15px,1.4vw,18px)] font-semibold text-[var(--portfolio-text-strong)] no-underline transition-[border-color,background,transform,color] duration-300 ease-signature hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-alt)] hover:text-[var(--portfolio-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-page)] motion-reduce:transition-none"
                   >
                     <Icon aria-hidden="true" className="shrink-0 text-[19px] text-accent" />
                     {s.label} <span aria-hidden="true">↗</span>
@@ -202,7 +202,7 @@ const Contact = () => {
         <footer
           role="contentinfo"
           aria-label={t('ariaFooter')}
-          className="relative flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-border pt-6 pb-8 font-mono text-[11px] tracking-[0.06em] text-[var(--portfolio-text)]"
+          className="relative flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-border pt-5 pb-6 font-mono text-[11px] tracking-[0.06em] text-[var(--portfolio-text)]"
         >
           <motion.span
             aria-hidden="true"
@@ -231,7 +231,7 @@ const Contact = () => {
                 event.preventDefault()
                 window.scrollTo({ top: 0, behavior: 'auto' })
                 window.history.replaceState(null, '', '#hero')
-              }} className="group inline-flex min-h-11 items-center gap-2 rounded-md font-sans text-[12px] font-semibold tracking-normal text-[var(--portfolio-text-strong)] no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none">
+              }} className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--portfolio-border)] px-4 font-sans text-[12px] font-semibold tracking-normal text-[var(--portfolio-text-strong)] no-underline transition-[border-color,background,transform,color] hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-alt)] hover:text-[var(--portfolio-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-page)] motion-reduce:transition-none">
               {tRedesign('backToTop')}
               <FiArrowUp aria-hidden="true" className="text-[15px] transition-transform group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0" />
             </a>

@@ -19,7 +19,7 @@ const easeCubicOut = (p: number) => 1 - Math.pow(1 - p, 3)
 const SECTION_KICKER =
   'm-0 font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--portfolio-accent)]'
 const ACTION_LINK =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--portfolio-border)] px-4 py-2 text-sm font-medium text-[var(--portfolio-text-strong)] no-underline transition-colors hover:border-[var(--portfolio-accent)] hover:text-[var(--portfolio-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-card)]'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--portfolio-border)] px-5 text-[12px] font-semibold text-[var(--portfolio-text-strong)] no-underline transition-[border-color,background,transform] hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-alt)] hover:text-[var(--portfolio-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-card)]'
 
 interface ProjectModalProps {
   project: Project
@@ -105,7 +105,7 @@ function ProjectModal({ project, locale, reducedMotion, onClose }: ProjectModalP
           animate={{ opacity: 1 }}
           exit={{ opacity: reducedMotion ? 1 : 0.9 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className="relative w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] shadow-[0_24px_80px_rgb(0_0_0_/_35%)]"
+          className="relative w-full max-w-[760px] overflow-hidden rounded-xl border border-[var(--portfolio-border)] bg-[var(--portfolio-card)] shadow-[0_24px_80px_rgb(0_0_0_/_35%)]"
         >
           <button
             ref={closeButtonRef}
@@ -134,7 +134,7 @@ function ProjectModal({ project, locale, reducedMotion, onClose }: ProjectModalP
             </dl>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={`/${locale}/proyectos/${project.slug}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--portfolio-accent-strong)] px-4 py-2 text-sm font-semibold text-white no-underline transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-card)]">
+              <a href={`/${locale}/proyectos/${project.slug}`} className="inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-[var(--portfolio-accent-strong)] px-5 text-[12px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portfolio-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-card)]">
                 {t('viewCase')}<FiArrowUpRight aria-hidden="true" />
               </a>
               {project.links.gitHub && (
@@ -182,16 +182,16 @@ const FeaturedProjectsSection = () => {
   })
 
   return (
-    <section className="flex min-h-[calc(100dvh-var(--header-h))] scroll-mt-(--header-h) flex-col px-[clamp(20px,4vw,48px)] pt-[31px] pb-[clamp(40px,6vw,80px)] max-[700px]:pt-[27px]" id="projects">
+    <section className="flex min-h-[calc(100dvh-var(--header-h))] scroll-mt-(--header-h) flex-col px-[clamp(20px,4vw,48px)] pt-[clamp(24px,3vh,38px)] pb-[clamp(24px,4vh,48px)] max-[700px]:pt-5 max-[700px]:pb-5" id="projects">
       <div className="mx-auto flex w-full max-w-420 flex-1 flex-col">
-        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mb-[clamp(18px,3vh,28px)] flex flex-wrap items-end justify-between gap-4 border-b border-[var(--portfolio-border)] pb-4">
           <p className={SECTION_KICKER}>
             <span aria-hidden="true">[ 04 ]</span>
             {'  '}{tProjects('sectionTitle')}
           </p>
           <h2
             ref={titleGlitchRef as RefObject<HTMLHeadingElement | null>}
-            className="m-0 ml-auto text-right font-sans text-[clamp(34px,5vw,64px)] font-bold uppercase tracking-[-0.03em] text-text"
+            className="m-0 ml-auto text-right font-sans text-[clamp(38px,5.2vw,68px)] font-bold uppercase leading-[0.92] tracking-[-0.045em] text-text"
           >
             <span className="block overflow-hidden pb-[0.1em]">
               <motion.span style={{ y: reducedMotion ? '0%' : titleMaskY }} className="block">

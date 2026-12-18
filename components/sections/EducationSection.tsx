@@ -58,7 +58,7 @@ const EducationRow = ({ item, index, reduced }: EducationRowProps) => {
       ref={rowRef}
       style={reduced ? undefined : { opacity, x }}
       aria-label={`${item.title} — ${item.institution}, ${item.year}`}
-      className="group grid grid-cols-[80px_1fr_auto] items-center gap-[clamp(16px,4vw,48px)] border-b-[1.5px] border-border px-[clamp(8px,2vw,24px)] py-[clamp(22px,3vw,32px)] transition-[background-color] duration-400 ease-signature hover:bg-bg-warm-hover"
+      className="group grid grid-cols-[64px_1fr_auto] items-center gap-[clamp(12px,3vw,36px)] border-b-[1.5px] border-border px-[clamp(4px,1.5vw,18px)] py-[clamp(16px,2.4vh,24px)] transition-[background-color,border-color] duration-400 ease-signature hover:border-accent/60 hover:bg-bg-warm-hover"
     >
       {/* Columna 1 — número (derivado del índice, decorativo). */}
       <span aria-hidden="true" className="font-mono text-[12px] text-faint">
@@ -67,7 +67,7 @@ const EducationRow = ({ item, index, reduced }: EducationRowProps) => {
 
       {/* Columna 2 — título + institución. */}
       <div>
-        <div className="font-sans text-[clamp(19px,2.4vw,26px)] font-semibold tracking-[-0.01em] text-text">
+        <div className="font-sans text-[clamp(18px,2vw,24px)] font-semibold tracking-[-0.025em] text-text">
           {item.title}
         </div>
         <div className="mt-1.5 font-mono text-[12px] text-muted">
@@ -76,7 +76,7 @@ const EducationRow = ({ item, index, reduced }: EducationRowProps) => {
       </div>
 
       {/* Columna 3 — año (pasa a accent en hover de la fila). */}
-      <div className="font-mono text-[13px] text-faint transition-colors duration-300 ease-signature group-hover:text-accent">
+      <div className="rounded-lg border border-border bg-[var(--portfolio-card)] px-3 py-2 text-right font-mono text-[12px] text-muted transition-[border-color,color,transform] duration-300 ease-signature group-hover:-translate-y-0.5 group-hover:border-accent group-hover:text-accent">
         {item.year}
       </div>
     </motion.li>
@@ -117,11 +117,11 @@ const EducationSection = () => {
     <section
       id="education"
       aria-label={t('ariaSection')}
-      className="w-full scroll-mt-(--header-h) overflow-x-clip border-b-[1.5px] border-border bg-bg-warm px-[clamp(20px,4vw,48px)] py-[clamp(32px,5vw,64px)]"
+      className="w-full min-h-[calc(100svh-var(--header-h))] scroll-mt-(--header-h) overflow-x-clip border-b-[1.5px] border-border bg-bg-warm px-[clamp(20px,4vw,48px)] py-[clamp(24px,3vh,38px)] max-[700px]:py-5"
     >
       <div className="mx-auto max-w-420">
         {/* -------------------------- HEADER -------------------------- */}
-        <div className="mb-[clamp(40px,6vw,72px)] flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mb-[clamp(32px,5vh,48px)] flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5 max-[700px]:mb-8 max-[700px]:pb-4">
           {/* Label decorativa [ 05 ]  FORMACIÓN & CERTIFICACIONES (corchetes). */}
           <div
             aria-hidden="true"
@@ -137,7 +137,7 @@ const EducationSection = () => {
               que About/Contact (scrub, no one-shot). */}
           <h2
             ref={titleGlitchRef as RefObject<HTMLHeadingElement | null>}
-            className="m-0 font-sans text-[clamp(34px,5vw,64px)] font-bold uppercase tracking-[-0.03em] text-text"
+            className="m-0 font-sans text-[clamp(38px,5.2vw,68px)] font-bold uppercase leading-[0.92] tracking-[-0.045em] text-text"
           >
             <span className="block overflow-hidden pb-[0.1em]">
               <motion.span
