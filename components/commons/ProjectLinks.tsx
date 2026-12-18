@@ -46,12 +46,12 @@ export default function ProjectLinks({
   // Sin color de texto en el base: cada variante fija el suyo, así no compiten
   // `text-*` (el ganador dependería del orden de emisión del CSS, no de clsx).
   const baseButton =
-    'inline-flex items-center border-[1.5px] border-border transition-colors duration-300 ease-signature hover:border-accent hover:text-accent'
+    'inline-flex min-h-11 items-center rounded-lg border border-[var(--portfolio-border)] transition-[border-color,background,transform,color] duration-300 ease-signature hover:-translate-y-0.5 hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-alt)] hover:text-[var(--portfolio-accent)]'
 
   const compact =
-    'relative z-2 h-9 w-9 justify-center bg-bg/80 backdrop-blur-sm text-text'
+    'relative z-2 h-11 w-11 justify-center bg-[var(--portfolio-card)]/90 text-[var(--portfolio-text-strong)] backdrop-blur-sm'
   const full =
-    'gap-2.5 px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-text'
+    'justify-center gap-2.5 px-5 text-[12px] font-bold text-[var(--portfolio-text-strong)]'
 
   const buttonClass = clsx(
     baseButton,
