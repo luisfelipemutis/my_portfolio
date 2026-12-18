@@ -21,7 +21,7 @@ import {
 import { useGlitch, useReducedMotion, useSectionCounter } from '@/hooks'
 
 // Opacidad del aislamiento por categoría (efecto, no color → constante nombrada).
-const ISOLATED_OPACITY = 0.13
+const ISOLATED_OPACITY = 0.22
 // Offset lateral (px) desde el que entra cada tech (desde la derecha).
 const TECH_OFFSET = 80
 // Duración (en fracción de progreso de scroll) de la entrada de cada tech.
@@ -101,7 +101,7 @@ const SkillTech = ({
         data-cat={tech.category}
         style={isIsolated ? { opacity: ISOLATED_OPACITY } : undefined}
         className={clsx(
-          'group relative cursor-default font-sans font-semibold leading-none tracking-[-0.02em] transition-[color,opacity] duration-300 ease-signature hover:text-accent',
+          'group relative cursor-default border-b border-transparent pb-[0.08em] font-sans font-semibold leading-none tracking-[-0.025em] transition-[color,opacity,border-color] duration-300 ease-signature hover:border-accent hover:text-accent',
           TIER_CLASS[tech.tier],
           isCatActive ? 'text-accent' : 'text-text',
         )}
@@ -181,11 +181,11 @@ const StackSection = () => {
     <section
       id="stack"
       aria-label={t('ariaSection')}
-      className="w-full scroll-mt-(--header-h) overflow-x-clip border-t border-b-[1.5px] border-border bg-[var(--portfolio-surface)] px-[clamp(20px,4vw,48px)] py-[clamp(32px,5vw,64px)]"
+      className="w-full min-h-[calc(100svh-var(--header-h))] scroll-mt-(--header-h) overflow-x-clip border-t border-b-[1.5px] border-border bg-[var(--portfolio-surface)] px-[clamp(20px,4vw,48px)] py-[clamp(24px,3vh,38px)] max-[700px]:py-5"
     >
       <div className="mx-auto max-w-420">
         {/* -------------------------- HEADER -------------------------- */}
-        <div className="mb-[clamp(20px,3vw,36px)] flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mb-[clamp(16px,2.4vh,24px)] flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
           {/* Label decorativa [ 03 ]  STACK & HERRAMIENTAS (corchetes). */}
           <div
             aria-hidden="true"
@@ -201,7 +201,7 @@ const StackSection = () => {
               que About/Contact (scrub, no one-shot). */}
           <h2
             ref={titleGlitchRef as RefObject<HTMLHeadingElement | null>}
-            className="m-0 font-sans text-[clamp(34px,5vw,64px)] font-bold uppercase tracking-[-0.03em] text-text"
+            className="m-0 font-sans text-[clamp(38px,5.2vw,68px)] font-bold leading-[0.92] uppercase tracking-[-0.045em] text-text"
           >
             <span className="block overflow-hidden pb-[0.1em]">
               <motion.span
@@ -219,7 +219,7 @@ const StackSection = () => {
         {/* Ref del scroll compartido: rail y techs derivan su entrada de aquí. */}
         <div
           ref={skillsecRef}
-          className="grid grid-cols-1 items-start gap-[clamp(28px,5vw,76px)] border-t-[1.5px] border-border pt-[clamp(34px,5vw,58px)] min-[760px]:grid-cols-[clamp(160px,22vw,250px)_1fr]"
+          className="grid grid-cols-1 items-start gap-[clamp(24px,4vw,56px)] pt-[clamp(24px,3vh,36px)] min-[760px]:grid-cols-[clamp(170px,20vw,230px)_1fr]"
         >
           {/* ------------------- LEFT: category rail ------------------- */}
           <motion.div
@@ -232,36 +232,42 @@ const StackSection = () => {
                 const count = countByCategory(category)
                 const name = t(`categories.${category}`)
                 return (
-                  <li
-                    key={category}
-                    aria-label={t('categoryAria', {
-                      name: t(`categoriesAria.${category}`),
-                      count,
-                    })}
-                    onMouseEnter={() => setHoveredCategory(category)}
-                    onMouseLeave={() => setHoveredCategory(null)}
-                    className={clsx(
-                      'flex cursor-default items-baseline justify-between gap-2.5 border-b-[1.5px] py-3 text-[12px] tracking-[0.08em] transition-[color,border-color] duration-300 ease-signature',
-                      isActive ? 'border-accent text-text' : 'border-border text-muted',
-                    )}
-                  >
-                    <span>
-                      <span className={isActive ? 'text-text' : 'text-accent'}>
-                        {String(index + 1).padStart(2, '0')}
+                  <li key={category}>
+                    <button
+                      type="button"
+                      aria-pressed={isActive}
+                      aria-label={t('categoryAria', {
+                        name: t(`categoriesAria.${category}`),
+                        count,
+                      })}
+                      onMouseEnter={() => setHoveredCategory(category)}
+                      onMouseLeave={() => setHoveredCategory(null)}
+                      onFocus={() => setHoveredCategory(category)}
+                      onBlur={() => setHoveredCategory(null)}
+                      onClick={() => setHoveredCategory((current) => current === category ? null : category)}
+                      className={clsx(
+                        'flex min-h-11 w-full items-baseline justify-between gap-2.5 border-b-[1.5px] border-l-0 px-0 py-3 text-left font-mono text-[12px] tracking-[0.08em] transition-[color,border-color,background] duration-300 ease-signature focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--portfolio-surface)]',
+                        isActive ? 'border-accent text-text' : 'border-border text-muted hover:border-accent hover:text-text',
+                      )}
+                    >
+                      <span>
+                        <span className={isActive ? 'text-text' : 'text-accent'}>
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        {'  '}
+                        {name}
                       </span>
-                      {'  '}
-                      {name}
-                    </span>
-                    <span className={isActive ? 'text-text' : 'text-faint'}>
-                      {String(count).padStart(2, '0')}
-                    </span>
+                      <span className={isActive ? 'text-text' : 'text-faint'}>
+                        {String(count).padStart(2, '0')}
+                      </span>
+                    </button>
                   </li>
                 )
               })}
             </ul>
 
             {/* Hint: flecha accent + texto faint. */}
-            <p className="mt-[clamp(22px,3vw,32px)] flex items-start gap-2 text-[10.5px] leading-[1.75] tracking-wider text-muted">
+            <p className="mt-[clamp(16px,2.4vh,24px)] flex max-w-[220px] items-start gap-2 text-[11px] leading-[1.65] tracking-normal text-muted">
               <span aria-hidden="true" className="text-accent">
                 →
               </span>
@@ -272,7 +278,7 @@ const StackSection = () => {
           {/* ------------------- RIGHT: skillwall ------------------- */}
           <ul
             aria-label={t('ariaTechnologies')}
-            className="m-0 flex list-none flex-wrap items-baseline gap-x-[clamp(18px,2.6vw,42px)] gap-y-[clamp(8px,1.2vw,18px)] p-0"
+            className="m-0 flex min-h-[clamp(240px,38vh,420px)] list-none content-start flex-wrap items-baseline gap-x-[clamp(18px,2.4vw,38px)] gap-y-[clamp(12px,1.8vh,22px)] p-0"
           >
             {techs.map((tech, index) => {
               // Aislamiento por categoría: cat activa → accent; resto → opacity .13.

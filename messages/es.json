@@ -200,7 +200,7 @@
   "stack": {
     "sectionLabel": "STACK & HERRAMIENTAS",
     "title": "LO QUE USO",
-    "hint": "Pasá el cursor por una categoría para aislarla, o por una tecnología para ver su rol.",
+    "hint": "Seleccioná una categoría para aislarla. Pasá por una tecnología para ver su rol.",
     "ariaSection": "Stack y herramientas",
     "ariaCategories": "Categorías",
     "ariaTechnologies": "Tecnologías",

@@ -200,7 +200,7 @@
   "stack": {
     "sectionLabel": "STACK & TOOLS",
     "title": "WHAT I USE",
-    "hint": "Hover a category to isolate it, or a technology to see its role.",
+    "hint": "Select a category to isolate it. Hover over a technology to view its role.",
     "ariaSection": "Stack and tools",
     "ariaCategories": "Categories",
     "ariaTechnologies": "Technologies",
